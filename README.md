@@ -6,6 +6,12 @@ AI 資料中心該設在哪裡？——基於 GIS、多準則決策與敏感度�
 
 [![Reproduce MCDA](https://github.com/wongzinc/taiwan-ai-datacenter-siting/actions/workflows/reproduce.yml/badge.svg)](https://github.com/wongzinc/taiwan-ai-datacenter-siting/actions/workflows/reproduce.yml)
 
+## Interactive research explorer
+
+The [standalone HTML research explorer](index.html) (Traditional Chinese) explains the five indicators, normalization and weighted scoring, and allows readers to experiment with alternative weights and network radii. An interactive ternary plot maps 231 weight combinations per parameter slice, while a contribution chart explains the gap between the two highest-scoring sites.
+
+Download `index.html` and open it in a web browser; it works offline without additional libraries. To publish it as a website, enable GitHub Pages from the `main` branch and root directory in the repository's Pages settings. The explorer's numerical engine has been checked against the five baseline scores and all 4,620 archived scenario winners.
+
 ## Research background
 
 The growing demand for AI computing raises an important infrastructure planning question: where should new data centers be located? In Taiwan, a region's electricity supply-demand balance, local grid conditions, water resources, and access to network infrastructure may differ substantially. Selecting a suitable site therefore requires more than assessing national electricity supply alone.
