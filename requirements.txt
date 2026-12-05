@@ -1,0 +1,2 @@
+# Optional for local geodesic verification only
+pyproj==3.7.2

@@ -1,0 +1,6 @@
+park_id,substation,capacity_mva,peak_load_mw,published_utilization_pct
+NK,南投 E/S,1500,578.6,38.57
+CH,全興 E/S,1500,624.7,41.65
+PN,大鵬 E/S,2000,788.2,39.41
+KH,路北 E/S,1500,674.0,44.93
+HS,竹園 E/S,3000,2059.8,68.66

@@ -1,0 +1,8 @@
+# Data sources and redistribution
+
+- Taiwan Power Company, 114 年電業年報, V101 tables 2–3; PDF pages 103 and 105 per original archive. Regional peak supply/demand units are provisionally interpreted as MW; transformer utilization is the published percentage, not recomputed from MVA/MW.
+- 經濟部產業園區管理局轄管產業園區範圍圖, 2026-04-30, https://data.gov.tw/dataset/25598 ; three polygon centroids. Hsinchu and Kaohsiung representative coordinates are from https://zh.wikipedia.org/wiki/新竹科學園區 and https://en.wikipedia.org/wiki/Kaohsiung_Science_Park (2026-12-02, unofficial).
+- 水利署《114 年水利統計》表54, printed pp.204–207, annual supply and capacity; 台灣自來水公司 https://data.gov.tw/dataset/16891 ; management-office year cross-check https://www.wra.gov.tw/News_Content.aspx?n=2945&s=7412 .
+- Network analysis: CAIDA PeeringDB snapshot 2025-12-31 https://data.caida.org/datasets/peeringdb-v2/2025/12/ ; TWIX https://www.cht.com.tw/home/business/TWIX/arch.html ; FOX https://www.fox.net.tw/ ; government address data https://data.gov.tw/dataset/172808 and https://data.gov.tw/dataset/172400 . Original audit: 23 candidates, 14 included (12 PeeringDB, 2 TWIX). Public edition contains only five-site aggregate calculated metrics, not a facility extract.
+
+Taiwan Government Open Data License v1.0: https://data.gov.tw/license (applies when a dataset is supplied under that license; preserve attribution). PeeringDB acceptable use policy: https://www.peeringdb.com/aup — redistribution restrictions apply; obtain permission before publishing the original extract. The software license for a PeeringDB client is not a license for its data. Report figures and third-party GIS source files are held back pending review. No license is asserted for third-party material beyond its original terms.
