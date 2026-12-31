@@ -21,13 +21,22 @@ AI Data Center Siting in Taiwan — A GIS-based multi-criteria assessment of ele
 | 區域尖峰供電與用電需求（表 2） | [regional_power.csv](data/processed/regional_power.csv)（3） | 北、中、南區尖峰供電能力、尖峰用電需求量。來源：台灣電力公司《114 年電業年報》，[114年電業年報.pdf](data/sources/114年電業年報.pdf) 第 **103 頁**「尖峰電力供需」。[台電官方年報入口](https://www.taipower.com.tw/2289/2345/50429/54971/57690/normalPost) |
 | 相關變電所主變壓器負載（表 3） | [substations.csv](data/processed/substations.csv)（5） | 變電所、裝置容量（MVA）、尖峰負載（MW）、公布利用率（%）。來源：[114年電業年報.pdf](data/sources/114年電業年報.pdf) 第 **105 頁**「變電所負載實績－超高壓變電所」。園區與設備配對參考 [台電供電充裕園區公告](https://hc2.taipower.com.tw/media/yxyhwmxe/特定產業園區.pdf?mediaDL=true) 及 [台電變電所開放資料](https://data.gov.tw/dataset/16874)。 |
 | 五個候選園區代表點（表 4） | [park_points.csv](data/processed/park_points.csv)（5） | 園區、電力分區、WGS84 經緯度、圖資來源、日期及取得方法。來源：[園管局各產業園區範圍圖](https://data.gov.tw/dataset/25598)（2026-04-30 版）、[新竹科學園區](https://zh.wikipedia.org/wiki/新竹科學園區)與[高雄科學園區](https://en.wikipedia.org/wiki/Kaohsiung_Science_Park)非官方座標（2026-12-02 查閱）。 |
-| 供水能力與年度配水量（表 5） | [water_inputs.csv](data/processed/water_inputs.csv)（5） | 供水系統名稱、代號、每日供水能力（m³/日）、年度配水量（m³/年）。供水能力採水利署[《114 年水利統計》](https://www.wra.gov.tw/News.aspx?n=2953)表 54，印刷頁 **204–207**（PDF 頁 215–218）；年度配水量及供水範圍採[台水供水系統資料集](https://data.gov.tw/dataset/16891)。 |
-| 配水量年度核對 | [water_year_check.csv](data/processed/water_year_check.csv)（5） | 各管理處官方 2025 年度配水量、台水 CSV 加總值（m³/年）。來源：[水利署「114 年自來水供水量及水費收入」](https://www.wra.gov.tw/News_Content.aspx?n=2945&s=7412)，表 20420-01-01，年度表 PDF 第 13 頁。用於核對年度，不直接作為評分指標。 |
+| 供水能力與年度配水量（表 5） | [water_inputs.csv](data/processed/water_inputs.csv)（5） | 供水系統名稱、代號、每日供水能力（m³/日）、年度配水量（m³/年）。供水能力採水利署[《中華民國114年水利統計》PDF](data/sources/中華民國114年水利統計%28光碟版%29.pdf)表 54，印刷頁 **204–207**（PDF 頁 215–218）；年度配水量及供水範圍採[台灣自來水公司供水系統.csv](data/sources/台灣自來水公司供水系統.csv)（研究使用同內容的 [supp1.csv](data/sources/supp1.csv)）。[台水官方資料集](https://data.gov.tw/dataset/16891)。 |
+| 配水量年度核對 | [water_year_check.csv](data/processed/water_year_check.csv)（5） | 各管理處官方 2025 年度配水量、台水 CSV 加總值（m³/年）。來源：[水利署「114 年自來水供水量及水費收入」](https://www.wra.gov.tw/News_Content.aspx?n=2945&s=7412)，表 20420-01-01，年度表 PDF 第 13 頁。亦可直接核對[《中華民國114年水利統計》PDF](data/sources/中華民國114年水利統計%28光碟版%29.pdf)第 219 頁表 55 或 [2025 年水利統計年報.xls](data/sources/2025%20年水利統計年報.xls)；用於核對年度，不直接作為評分指標。 |
 | 網路互連設施地理可及性（表 6） | [network_metrics.csv](data/processed/network_metrics.csv)（5） | 五個園區的最近設施距離（km）與 10、20、30、50 km 內設施數量。資料源為 [CAIDA PeeringDB 歷史快照（2025-12-31）](https://data.caida.org/datasets/peeringdb-v2/2025/12/) 與補充交換節點；距離及數量由本文 GIS 計算。詳見下節。 |
 
 **原始電力資料定位：** 台灣電力公司《114 年電業年報》（2025 年資料）原研究保存版已上傳至 [114年電業年報.pdf](data/sources/114年電業年報.pdf)（156 頁）。可直接查閱 PDF 第 103、105 頁，或前往[台電官方年報入口](https://www.taipower.com.tw/2289/2345/50429/54971/57690/normalPost)查找。官方 PDF 原始直連尚未獨立確認；本專案所附 PDF 與研究使用的保存檔完全相同，SHA-256：`5ec6d4d19ab8206132efc80853336a71c399be38c29cbe9b44bd3b5d30258e49`。區域尖峰供需原表未標示單位，模型暫以 MW 處理；主變壓器利用率採年報公布值。
 
-**水資源資料定位：** 水利署的 [114 年水利統計館藏紀錄](https://www.wra.gov.tw/NewsBook_Content.aspx?Identifier=98812&n=35) 與統計書刊下載頁可查找表 54。原研究使用年度資料；台水資料可能更新，重現時請保留研究原年度。
+**水資源原始資料下載：** 原研究保存的文件已置於 [data/sources/](data/sources/)。
+
+| 原始檔案 | 研究用途與查閱位置 |
+| --- | --- |
+| [《中華民國114年水利統計》PDF](data/sources/中華民國114年水利統計%28光碟版%29.pdf)（252 頁） | 水利署《114 年水利統計》（2025 年），原研究保存的完整光碟版 PDF。表 54（PDF 第 215–218 頁／印刷頁 204–207）為五供水系統的供水能力；表 55（PDF 第 219 頁）可核對管理處配水量。[水利署官方統計書刊](https://www.wra.gov.tw/News.aspx?n=2953) · [館藏紀錄](https://www.wra.gov.tw/NewsBook_Content.aspx?Identifier=98812&n=35)。 |
+| [台灣自來水公司供水系統.csv](data/sources/台灣自來水公司供水系統.csv)（141 筆） | 原始下載版台水供水系統資料，包含各系統代號、供水範圍、供水能力及上年度配水量。[政府資料開放平臺](https://data.gov.tw/dataset/16891)。 |
+| [supp1.csv](data/sources/supp1.csv)（141 筆） | 原研究實際使用的台水 CSV 保存檔。與上述原下載版解碼後的所有資料列完全相同，保留原檔名及原始位元內容供重現。 |
+| [2025 年水利統計年報.xls](data/sources/2025%20年水利統計年報.xls) | 原研究保存的水利統計表 55「供水戶口數暨人日配水量」單一工作表，提供各管理處的年度配水總量，作為交叉核對補充資料；並非完整年報或表 54。 |
+
+**如何核對表 5：** 在台水 CSV 以供水系統代號 429（南投）、1101（彰化）、1350（牡丹）、701（高雄區）、301（新竹）篩選年度配水量；每日供水能力則使用水利統計表 54 公布值。本次已確認五筆年度配水量、五筆每日供水能力及五個管理處的年度配水量合計均與公開的 `water_inputs.csv`／`water_year_check.csv` 一致。特別注意南投系統：台水 CSV 的供水能力為 113,100 m³/日，但原研究統一採水利統計表 54 的 149,100 m³/日；不應混用來源。原始資料核對後即可使用 [water_scores.csv](results/water_scores.csv) 或重現程式計算利用率及評分。
 
 ### 網路 GIS 的來源與處理
 
@@ -67,7 +76,7 @@ AI Data Center Siting in Taiwan — A GIS-based multi-criteria assessment of ele
 | [reference_baseline.csv](docs/reference_baseline.csv) | 原研究保留的五筆基準評分，用於核對重現結果。 |
 | [facility_input_template.csv](docs/facility_input_template.csv) | GIS 設施清冊的欄位模板，只有標題列，不含真實設施資料。 |
 
-至此列出本儲存庫全部 17 份公開 CSV。欄位定義另見 [資料字典](docs/DATA_DICTIONARY.md)。
+以上列出 17 份模型輸入、結果及驗證／格式 CSV；加上第 1 節兩份台水原始 CSV，共 19 份公開 CSV。欄位定義另見 [資料字典](docs/DATA_DICTIONARY.md)。
 
 ### 園區代碼及權重欄位
 
@@ -178,4 +187,4 @@ python scripts/run_all.py --network-metrics private_gis_results/network_metrics.
 
 本研究用於候選園區的初步比較：供電餘裕及主變壓器利用率並非實際核供容量；年度供水利用率非枯水期或新增供水能力；網路地理距離及設施數量不等同延遲、頻寬或實際網路接入；兩科學園區代表點採非官方座標，土地條件未納入評分。
 
-第三方原始資料依各來源條款處理。公開 CSV 為原研究整理資料、彙總指標及計算結果；具設施層級資訊的原始清冊及逐筆距離保留於本地，並非公開下載檔。
+第三方原始資料依各來源條款處理。公開資料包含原始電力及水資源來源檔、原研究整理資料、彙總指標及計算結果；具設施層級資訊的原始清冊及逐筆距離保留於本地，並非公開下載檔。
