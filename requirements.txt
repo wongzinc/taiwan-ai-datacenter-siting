@@ -1,2 +1,2 @@
-# Optional for local geodesic verification only
+# For local GIS reproduction and synthetic GIS tests (public scoring needs no dependencies)
 pyproj==3.7.2

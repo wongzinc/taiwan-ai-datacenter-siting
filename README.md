@@ -84,12 +84,21 @@ The script regenerates normalized indicators, dimension-level and overall scores
 
 The [automated GitHub Actions workflow](https://github.com/wongzinc/taiwan-ai-datacenter-siting/actions) runs the same validation and publishes the generated CSV files as workflow artifacts.
 
-Researchers who have obtained the authorized facility-level audit data can also verify the geographic distance and facility count calculations locally:
+### GIS reproduction (local authorized input)
+
+The standalone GIS program regenerates 70 WGS84 geodesic distances (5 parks × 14 audited facilities), selects each park's nearest facility, and counts facilities within 10, 20, 30 and 50 km. It verifies the results against the public reference metrics and can also compare every distance against the archived reference.
+
+Researchers with authorized access to the original audit can run the two-stage pipeline locally:
 
 ```bash
-pip install -r requirements.txt
-python scripts/run_all.py --facility-audit /path/to/facility_audit.csv
+python -m pip install -r requirements.txt
+python scripts/reproduce_gis.py --facility-audit private_archive/facility_audit.csv
+python scripts/run_all.py --network-metrics private_gis_results/network_metrics.csv --output-dir private_gis_results/scoring
 ```
+
+**[中文逐步操作指南（GIS 重現）](docs/GIS_REPRODUCTION.md)** — input format, data acquisition, optional comparison with all 70 original distances and 23,100 score rows, output files, and licensing precautions.
+
+The original private archive was used to validate the new pipeline locally: all 70 distances, 5 nearest facilities, 20 radius counts, 4,620 scenario winners and 23,100 individual scores agreed with the original reference (within numerical tolerance). GitHub Actions tests the algorithm on synthetic coordinates and reproduces the public scoring workflow; it does not access the private facility audit.
 
 ## Repository structure
 
@@ -107,7 +116,7 @@ python scripts/run_all.py --facility-audit /path/to/facility_audit.csv
 
 This public repository includes the numerical inputs needed to reproduce the MCDA scoring and sensitivity analysis. Facility-level PeeringDB extracts and certain third-party source files are not redistributed here. The original report and maps are also retained separately pending review of publication and redistribution rights.
 
-Consequently, the public workflow reproduces the analysis from processed indicators rather than automatically reconstructing every indicator from its primary source. Source references and acquisition information are provided in the [data source documentation](docs/DATA_SOURCES.md). Third-party materials remain subject to their respective terms.
+Consequently, the public workflow reproduces the analysis from processed indicators. With the authorized local audit, the GIS-to-MCDA pipeline additionally recomputes all network distances, counts and scores from the coordinates. Original source acquisition, the manual facility screening process, and park polygon-centroid extraction are not automatically reproduced by the public workflow. Source references and acquisition information are provided in the [data source documentation](docs/DATA_SOURCES.md). Third-party materials remain subject to their respective terms.
 
 ## Limitations
 

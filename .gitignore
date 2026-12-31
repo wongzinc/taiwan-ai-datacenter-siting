@@ -8,3 +8,11 @@ data/raw/*
 !data/raw/README.md
 data/processed/facility_audit.csv
 results/distances.csv
+
+# Restricted research inputs and facility-level outputs
+private_gis_results/
+facility_audit.csv
+distances.csv
+network_metrics_details.csv
+ResearchGitHub.zip
+ResearchArchive.zip

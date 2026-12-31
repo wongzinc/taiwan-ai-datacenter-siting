@@ -20,3 +20,11 @@ Outputs:
 - winner_summary.csv: sole first counts and tied scenarios.
 
 UTF-8 CSV; scores are relative to the five-candidate set, not absolute feasibility.
+
+## Local GIS reconstruction
+- facility_audit.csv (authorized local input): id, name, latitude and longitude (WGS84 decimal degrees), include (True/False); original archive includes 23 audit rows, 14 included.
+- distances.csv (local only): park_id, facility_id, distance_km; all 70 candidate-facility pairs.
+- network_metrics.csv (generated locally): same schema as public processed network metrics.
+- network_metrics_details.csv (local only): metrics plus nearest facility name and ID.
+
+See [GIS reproduction guide](GIS_REPRODUCTION.md).

@@ -6,3 +6,23 @@
 - Network analysis: CAIDA PeeringDB snapshot 2025-12-31 https://data.caida.org/datasets/peeringdb-v2/2025/12/ ; TWIX https://www.cht.com.tw/home/business/TWIX/arch.html ; FOX https://www.fox.net.tw/ ; government address data https://data.gov.tw/dataset/172808 and https://data.gov.tw/dataset/172400 . Original audit: 23 candidates, 14 included (12 PeeringDB, 2 TWIX). Public edition contains only five-site aggregate calculated metrics, not a facility extract.
 
 Taiwan Government Open Data License v1.0: https://data.gov.tw/license (applies when a dataset is supplied under that license; preserve attribution). PeeringDB acceptable use policy: https://www.peeringdb.com/aup — redistribution restrictions apply; obtain permission before publishing the original extract. The software license for a PeeringDB client is not a license for its data. Report figures and third-party GIS source files are held back pending review. No license is asserted for third-party material beyond its original terms.
+
+## GIS data publication review
+
+| Material | Publication approach |
+| --- | --- |
+| Park representative-point inputs, computed aggregate network indicators and MCDA results | Continue publicly providing research-derived numerical inputs and outputs, with source attribution. |
+| Government industrial park boundary and address datasets | The three linked data.gov.tw datasets identify the Government Open Data License v1.0. Reuse/redistribution of those licensed government records is permitted subject to required attribution and other license conditions. The original GIS audit mixed these sources with third-party facility information; no mixed facility inventory or raw address file is published. |
+| PeeringDB facility extracts, original audit list, and coordinates | Keep local pending confirmation of redistribution permission; the PeeringDB AUP restricts reproduction and onward transfer. |
+| 70 individually identified facility distances and nearest-facility details | Keep local as a conservative approach: the distances can reveal underlying facility locations. No blanket right to redistribute these results is assumed. |
+| GIS and MCDA calculation code, empty input template, synthetic tests | Public. |
+
+Government source attribution:
+- 經濟部產業園區管理局，2026，園管局各產業園區範圍圖（2026-04-30 版）：https://data.gov.tw/dataset/25598
+- 臺中市政府民政局，2025，臺中市114年GIS門牌號碼各月份版本（12 月版）：https://data.gov.tw/dataset/172808
+- 高雄市政府民政局，2025，高雄市114年門牌坐標資料-TWD97：https://data.gov.tw/dataset/172400
+- These government datasets are released under the Government Open Data License v1.0: https://data.gov.tw/license . The license applies to those government data, not to other providers' material.
+
+CAIDA-required citation: The CAIDA UCSD PeeringDB Dataset, 2025-12-31, https://www.caida.org/catalog/datasets/peeringdb/ . Follow the [CAIDA Public AUA](https://www.caida.org/about/legal/aua/public_aua/) and dataset page instructions for reporting publications using the dataset. PeeringDB AUP: https://www.peeringdb.com/aup . No redistribution permission for the combined facility inventory was verified. Access to information is not in itself permission to redistribute it.
+
+See the [step-by-step guide](GIS_REPRODUCTION.md) for reproducing the original study locally.

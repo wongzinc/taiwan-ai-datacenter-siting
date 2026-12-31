@@ -1,4 +1,4 @@
-"""V101 public MCDA reproduction from archived aggregate inputs."""
+"""V101 MCDA reproduction from public or locally regenerated network metrics."""
 import argparse
 import csv
 import hashlib
@@ -25,11 +25,11 @@ def indexed(name, key="park_id"):
     rows = read(DATA / name)
     result = {r[key]: r for r in rows}
     if len(rows) != len(result):
-        raise ValueError("Duplicate key in " + name)
+        raise ValueError("Duplicate key in " + str(name))
     return result
 
 def write(name, rows):
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     with (OUT / name).open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
@@ -70,14 +70,21 @@ def verify_gis(path, parks, metrics):
     print("PASS: GIS aggregate verification (70 distances computed locally)")
 
 def main():
+    global OUT
     parser = argparse.ArgumentParser()
     parser.add_argument("--facility-audit", type=Path)
+    parser.add_argument("--network-metrics", type=Path, default=DATA / "network_metrics.csv",
+                        help="Public reference metrics or locally regenerated GIS metrics")
+    parser.add_argument("--output-dir", type=Path, default=OUT)
+    parser.add_argument("--reference-scores", type=Path,
+                        help="Optional archived mcda_sensitivity.csv for all-score comparison")
     args = parser.parse_args()
+    OUT = args.output_dir.resolve()
     parks = indexed("park_points.csv")
     subst = indexed("substations.csv")
     region = indexed("regional_power.csv","power_region")
     water = indexed("water_inputs.csv")
-    metrics = indexed("network_metrics.csv")
+    metrics = indexed(args.network_metrics.resolve())
     if any(set(d)!=set(IDS) for d in (parks,subst,water,metrics)):
         raise ValueError("Candidate set mismatch")
     if args.facility_audit:
@@ -125,6 +132,20 @@ def main():
     assert len(winners)==4620 and len(records)==23100
     digest=hashlib.sha256(("\n".join(x["winners"] for x in winners)+"\n").encode()).hexdigest()
     assert digest==EXPECTED, digest
+    if args.reference_scores:
+        def score_key(row):
+            return (row["capacity_scenario"], float(row["radius_km"]), float(row["alpha"]),
+                    float(row["w_E"]), float(row["w_W"]), float(row["w_N"]), row["park_id"])
+        reference_rows = read(args.reference_scores)
+        reference = {score_key(row): row for row in reference_rows}
+        actual = {score_key(row): row for row in records}
+        if len(reference_rows) != len(reference) or reference.keys() != actual.keys():
+            raise ValueError("Archived score scenario keys do not match")
+        errors = [abs(float(actual[k][field]) - float(reference[k][field]))
+                  for k in actual for field in ("E", "W", "N", "score")]
+        if not all(math.isfinite(e) and e < TOL for e in errors):
+            raise ValueError("Archived sensitivity scores differ")
+        print(f"PASS: all 23,100 original scenario score rows, maximum difference {max(errors):.3g}")
     count=Counter(x["winners"] for x in winners)
     summary=[dict(park_id=i,park_name=NAMES[i],sole_first=count[i]) for i in IDS]
     summary.append(dict(park_id="TIE",park_name="並列第一",sole_first=sum(v for k,v in count.items() if ";" in k)))
